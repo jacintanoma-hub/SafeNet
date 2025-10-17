@@ -1,0 +1,29 @@
+[project]
+name = 'SafeNet'
+description = ''
+authors = []
+telemetry = true
+cache_dir = './.cache'
+requirements = []
+[contracts.safe-token]
+path = 'contracts/safe-token.clar'
+clarity_version = 3
+epoch = '3.0'
+
+[contracts.community-watch]
+path = 'contracts/community-watch.clar'
+clarity_version = 3
+epoch = '3.0'
+depends_on = ['safe-token']
+[repl.analysis]
+passes = ['check_checker']
+
+[repl.analysis.check_checker]
+strict = false
+trusted_sender = false
+trusted_caller = false
+callee_filter = false
+
+[repl.remote_data]
+enabled = false
+api_url = 'https://api.hiro.so'
